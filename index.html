@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Happy Birthday Darling 💋🎂✨</title>
+  <title>Happy Birthday Darling ✨</title>
   <style>
     * {
       box-sizing: border-box;
@@ -28,7 +28,6 @@
       position: relative;
     }
 
-    /* Soft ambient bokeh orbs */
     .bg-orbs {
       position: fixed;
       inset: 0;
@@ -54,7 +53,6 @@
       100% { transform: translate(28px, -24px) scale(1.12); }
     }
 
-    /* Twinkling stars & floating celebration icons */
     .decor-layer {
       position: fixed;
       inset: 0;
@@ -110,7 +108,6 @@
       100% { transform: translateY(-112vh) translateX(-12px) rotate(-10deg); opacity: 0; }
     }
 
-    /* Subtle festive fairy-light string on top */
     .garland {
       position: fixed;
       top: 0;
@@ -146,7 +143,6 @@
       to { opacity: 1; transform: scale(1.2); }
     }
 
-    /* Cards */
     .step-card {
       position: relative;
       z-index: 2;
@@ -175,9 +171,8 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .lock-badge { font-size: 2.8rem; margin-bottom: 12px; }
-    h2 { color: #ff8fb1; font-size: 1.8rem; margin-bottom: 12px; text-shadow: 0 0 16px rgba(255, 143, 177, 0.35); }
-    .hint-text { color: #f3e6ff; font-size: 0.98rem; margin-bottom: 20px; line-height: 1.5; }
+    .lock-badge { font-size: 3.2rem; margin-bottom: 14px; }
+    h2 { color: #ff8fb1; font-size: 1.8rem; margin-bottom: 16px; text-shadow: 0 0 16px rgba(255, 143, 177, 0.35); }
 
     .pin-input {
       width: 100%;
@@ -209,7 +204,30 @@
       font-size: 1.15rem;
       line-height: 1.7;
       font-style: italic;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
+    }
+
+    #timer {
+      font-size: 0.95rem;
+      color: #ffd6e7;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 8px 12px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      display: inline-block;
+    }
+
+    .gift-box {
+      font-size: 4rem;
+      cursor: pointer;
+      margin: 10px 0 20px;
+      animation: pulseGift 2s ease-in-out infinite alternate;
+      display: inline-block;
+    }
+
+    @keyframes pulseGift {
+      from { transform: scale(1); }
+      to { transform: scale(1.1); }
     }
 
     .slider {
@@ -240,7 +258,7 @@
       border: none;
       color: #fff;
       padding: 13px 28px;
-      font-size: 1rem;
+      font-size: 1.1rem;
       font-weight: 700;
       border-radius: 999px;
       cursor: pointer;
@@ -294,8 +312,7 @@
   <!-- STEP 1: PIN LOCK -->
   <div class="step-card active" id="step1">
     <div class="lock-badge">🔐</div>
-    <h2>Special Surprise Lock</h2>
-    <p class="hint-text">Aage badhne ke liye 4-digit PIN daalo<br><strong>Hint:</strong> Tumhari birthday date (13 December → 1312)</p>
+    <h2>Enter the PIN</h2>
 
     <input type="password" inputmode="numeric" maxlength="4" id="pinInput" class="pin-input" placeholder="••••" onkeydown="if(event.key==='Enter') checkPin()" />
     <div class="error-msg" id="errorMsg"></div>
@@ -303,13 +320,18 @@
     <button class="btn" onclick="checkPin()">Unlock →</button>
   </div>
 
-  <!-- STEP 2: SECRET NOTE -->
+  <!-- STEP 2: SECRET NOTE & GIFT -->
   <div class="step-card" id="step2">
+    <div id="timer">Loading Countdown...</div>
     <h2>Ek Khaas Baat ✨</h2>
     <p class="note-content">
       "Aaj ka din bilkul special aur effortless hona chahiye! Naye sapne, naye adventures aur wohi pyari si muskaan—aage aane wala har saal tumhare liye aur bhi zabardast ho. Keep shining, Darling!"
     </p>
-    <button class="btn" onclick="nextStep(3)">Aage Dekho 📸</button>
+
+    <div style="margin-bottom: 20px;">
+      <p style="font-size: 0.9rem; color: #ffb6d9;">Tap gift to unwrap!</p>
+      <div class="gift-box" id="giftBox" onclick="openGift()">🎁</div>
+    </div>
   </div>
 
   <!-- STEP 3: PHOTOS & SPOTIFY -->
@@ -326,16 +348,16 @@
       <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/3be9ACTxtcL6Zm4vJRUiPG?utm_source=generator" width="100%" height="80" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
     </div>
 
-    <button class="btn" onclick="nextStep(4)">Aage Badho ✨</button>
+    <button class="btn" onclick="nextStep(4)">→</button>
   </div>
 
   <!-- STEP 4: BIRTHDAY WISHES -->
   <div class="step-card" id="step4">
-    <h2>Happy Birthday, Darling! 💋🎂🎉</h2>
+    <h2>Happy Birthday, Darling! 🎂🎉</h2>
     <p class="note-content" style="font-style: normal; color: #fff;">
       Har chhoti-badi masti, be-matlab ki hasi aur full-on positive vibe ke saath tumhara din hamesha bright rehta hai. Aaj sirf good energy, cake aur non-stop khushiyan!
     </p>
-    <button class="btn" onclick="nextStep(1)">Wapas Shuru Karo ↺</button>
+    <button class="btn" onclick="nextStep(1)">Again ↺</button>
   </div>
 
   <script>
@@ -350,7 +372,7 @@
         errorMsg.textContent = "";
         nextStep(2);
       } else {
-        errorMsg.textContent = "Galat PIN! Hint dekho aur fir try karo 😊";
+        errorMsg.textContent = "Galat PIN! Dubara koshish karo 😊";
         step1.classList.remove("shake");
         void step1.offsetWidth;
         step1.classList.add("shake");
@@ -363,6 +385,33 @@
       document.querySelectorAll('.step-card').forEach(card => card.classList.remove('active'));
       document.getElementById('step' + stepNumber).classList.add('active');
     }
+
+    function openGift() {
+      const giftBox = document.getElementById("giftBox");
+      giftBox.textContent = "🎁✨";
+      giftBox.style.animation = "none";
+      setTimeout(() => {
+        nextStep(3);
+      }, 500);
+    }
+
+    // Birthday Countdown Timer (Targeting Dec 13th)
+    function updateCountdown() {
+      const now = new Date();
+      const targetYear = now.getMonth() === 11 && now.getDate() >= 13 ? now.getFullYear() + 1 : now.getFullYear();
+      const targetDate = new Date(`Dec 13, ${targetYear} 00:00:00`).getTime();
+      
+      const diff = targetDate - now.getTime();
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+
+      document.getElementById("timer").textContent = `Birthday Countdown: ${days}d ${hours}h ${minutes}m left!`;
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 60000);
 
     const slides = document.querySelectorAll('.slide');
     let currentSlide = 0;
