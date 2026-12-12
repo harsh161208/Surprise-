@@ -5,7 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Happy Birthday Darling ✨</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     body {
       min-height: 100vh;
@@ -49,97 +53,79 @@
       100% { transform: translateY(-10vh) scale(1.25); opacity: 0; }
     }
 
-    /* PIN Lock Screen */
-    .lock-screen {
+    .step-card {
       position: relative;
-      z-index: 2;
+      z-index: 1;
       width: 100%;
-      max-width: 380px;
-      background: rgba(255, 255, 255, 0.09);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 182, 217, 0.28);
+      max-width: 420px;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      padding: 32px 24px;
       border-radius: 26px;
-      padding: 32px 22px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.6);
       text-align: center;
-      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.65);
+      display: none;
+      animation: fadeIn 0.5s ease;
     }
 
-    .lock-badge {
-      font-size: 2.4rem;
-      margin-bottom: 10px;
+    .step-card.active {
+      display: block;
     }
 
-    .lock-screen h2 {
-      color: #ff8fb1;
-      font-size: 1.65rem;
-      margin-bottom: 8px;
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    .hint-text {
-      color: #f3e6ff;
-      font-size: 0.96rem;
-      margin-bottom: 18px;
-      line-height: 1.5;
-    }
+    .lock-badge { font-size: 2.8rem; margin-bottom: 12px; }
+    h2 { color: #ff8fb1; font-size: 1.8rem; margin-bottom: 12px; }
+    .hint-text { color: #f3e6ff; font-size: 0.98rem; margin-bottom: 20px; line-height: 1.5; }
 
     .pin-input {
       width: 100%;
       max-width: 210px;
-      padding: 13px 16px;
-      font-size: 1.4rem;
-      letter-spacing: 10px;
+      padding: 14px;
+      font-size: 1.5rem;
+      letter-spacing: 12px;
       text-align: center;
       border-radius: 16px;
       border: 2px solid rgba(255, 143, 177, 0.45);
-      background: rgba(0, 0, 0, 0.28);
+      background: rgba(0, 0, 0, 0.3);
       color: #fff;
       outline: none;
-      margin-bottom: 14px;
-    }
-
-    .pin-input:focus {
-      border-color: #ff8fb1;
-      box-shadow: 0 0 14px rgba(255, 143, 177, 0.35);
-    }
-
-    .error-msg {
-      min-height: 22px;
-      color: #ff9ebb;
-      font-size: 0.92rem;
       margin-bottom: 12px;
     }
 
-    .shake {
-      animation: shakeAnim 0.35s ease;
-    }
+    .pin-input:focus { border-color: #ff8fb1; }
+    .error-msg { min-height: 24px; color: #ff9ebb; font-size: 0.92rem; margin-bottom: 14px; }
 
+    .shake { animation: shakeAnim 0.35s ease; }
     @keyframes shakeAnim {
       0%, 100% { transform: translateX(0); }
       25% { transform: translateX(-7px); }
       75% { transform: translateX(7px); }
     }
 
-    /* Main Surprise Content */
-    .surprise-wrapper {
-      display: none;
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      max-width: 420px;
-      text-align: center;
-      animation: fadeUp 0.8s ease;
+    /* Secret note styling */
+    .note-content {
+      color: #ffc2d4;
+      font-size: 1.15rem;
+      line-height: 1.7;
+      font-style: italic;
+      margin-bottom: 28px;
     }
 
+    /* Slider styling */
     .slider {
       position: relative;
       width: 100%;
-      height: 360px;
-      border-radius: 24px;
+      height: 320px;
+      border-radius: 20px;
       overflow: hidden;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65);
       border: 2px solid rgba(255, 182, 217, 0.35);
-      margin-bottom: 18px;
+      margin-bottom: 20px;
       background: rgba(255, 255, 255, 0.05);
     }
 
@@ -147,85 +133,30 @@
       position: absolute;
       inset: 0;
       opacity: 0;
-      transform: scale(1.06);
-      transition: opacity 1s ease, transform 3.2s ease;
+      transition: opacity 1s ease;
     }
 
-    .slide.active {
-      opacity: 1;
-      transform: scale(1);
-    }
+    .slide.active { opacity: 1; }
+    .slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-    .slide img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .card {
-      background: rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      padding: 28px 22px;
-      border-radius: 24px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
-    }
-
-    h1 {
-      color: #ff8fb1;
-      font-size: 2rem;
-      margin-bottom: 12px;
-      text-shadow: 0 0 18px rgba(255, 143, 177, 0.35);
-    }
-
-    p {
-      color: #f3e6ff;
-      line-height: 1.65;
-      font-size: 1.02rem;
-      margin-bottom: 18px;
-    }
-
-    .spotify-box {
-      margin-bottom: 18px;
-      border-radius: 14px;
-      overflow: hidden;
-    }
+    .spotify-box { margin-bottom: 20px; border-radius: 14px; overflow: hidden; }
 
     .btn {
       background: linear-gradient(135deg, #ff5d8f, #9d4edd);
       border: none;
       color: #fff;
-      padding: 13px 26px;
+      padding: 13px 28px;
       font-size: 1rem;
       font-weight: 700;
       border-radius: 999px;
       cursor: pointer;
       box-shadow: 0 10px 24px rgba(255, 93, 143, 0.4);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .btn:hover {
       transform: translateY(-2px) scale(1.04);
       box-shadow: 0 14px 28px rgba(255, 93, 143, 0.55);
-    }
-
-    .hidden-message {
-      display: none;
-      margin-top: 18px;
-      padding-top: 16px;
-      border-top: 1px dashed rgba(255, 255, 255, 0.22);
-      color: #ffc2d4;
-      font-size: 1.05rem;
-      font-style: italic;
-      line-height: 1.6;
-      animation: fadeUp 0.7s ease;
-    }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
     }
   </style>
 </head>
@@ -240,69 +171,51 @@
     <span class="spark"></span>
   </div>
 
-  <!-- PIN Lock Box -->
-  <div class="lock-screen" id="lockScreen">
+  <!-- STEP 1: PIN LOCK -->
+  <div class="step-card active" id="step1">
     <div class="lock-badge">🔐</div>
     <h2>Special Surprise Lock</h2>
-    <p class="hint-text">Kholne ke liye 4-digit PIN daalo<br><strong>Hint:</strong> Tumhari birthday date (13 December → 1312)</p>
-
-    <input
-      type="password"
-      inputmode="numeric"
-      maxlength="4"
-      id="pinInput"
-      class="pin-input"
-      placeholder="••••"
-      onkeydown="if(event.key==='Enter') checkPin()"
-    />
-
+    <p class="hint-text">Aage badhne ke liye 4-digit PIN daalo<br><strong>Hint:</strong> Tumhari birthday date (13 December → 1312)</p>
+    
+    <input type="password" inputmode="numeric" maxlength="4" id="pinInput" class="pin-input" placeholder="••••" onkeydown="if(event.key==='Enter') checkPin()" />
     <div class="error-msg" id="errorMsg"></div>
-
-    <button class="btn" onclick="checkPin()">Unlock Surprise ✨</button>
+    
+    <button class="btn" onclick="checkPin()">Unlock →</button>
   </div>
 
-  <!-- Main Surprise Page -->
-  <div class="surprise-wrapper" id="surpriseWrapper">
+  <!-- STEP 2: SECRET NOTE -->
+  <div class="step-card" id="step2">
+    <h2>Ek Khaas Baat ✨</h2>
+    <p class="note-content">
+      "Aaj ka din bilkul special aur effortless hona chahiye! Naye sapne, naye adventures aur wohi pyari si muskaan—aage aane wala har saal tumhare liye aur bhi zabardast ho. Keep shining, Darling!"
+    </p>
+    <button class="btn" onclick="nextStep(3)">Yaadein Dekho 📸</button>
+  </div>
+
+  <!-- STEP 3: PHOTOS & SPOTIFY -->
+  <div class="step-card" id="step3">
     <div class="slider">
-      <div class="slide active">
-        <img src="https://i.supaimg.com/1597c8ee-cd1b-4b6c-8f8f-4d6351cf1c9a/5501aa1f-1e08-48ff-b803-fd90d2959f55.jpg" alt="Memory 1">
-      </div>
-      <div class="slide">
-        <img src="https://i.supaimg.com/1597c8ee-cd1b-4b6c-8f8f-4d6351cf1c9a/eda17435-12e0-4647-bc44-485f6766cdd9.jpg" alt="Memory 2">
-      </div>
-      <div class="slide">
-        <img src="https://i.supaimg.com/1597c8ee-cd1b-4b6c-8f8f-4d6351cf1c9a/a54f67b4-e78d-456b-819d-dc5aa84ba0a2.jpg" alt="Memory 3">
-      </div>
-      <div class="slide">
-        <img src="https://i.supaimg.com/1597c8ee-cd1b-4b6c-8f8f-4d6351cf1c9a/38e5f800-adec-47c9-8a81-070b607d180d.jpg" alt="Memory 4">
-      </div>
-      <div class="slide">
-        <img src="https://i.supaimg.com/1597c8ee-cd1b-4b6c-8f8f-4d6351cf1c9a/5501aa1f-1e08-48ff-b803-fd90d2959f55.jpg" alt="Memory 5">
-      </div>
+      <div class="slide active"><img src="https://i.supaimg.com/1597c8ee-cd1b-4b6c-8f8f-4d6351cf1c9a/5501aa1f-1e08-48ff-b803-fd90d2959f55.jpg" alt="Photo 1"></div>
+      <div class="slide"><img src="https://i.supaimg.com/1597c8ee-cd1b-4b6c-8f8f-4d6351cf1c9a/eda17435-12e0-4647-bc44-485f6766cdd9.jpg" alt="Photo 2"></div>
+      <div class="slide"><img src="https://i.supaimg.com/1597c8ee-cd1b-4b6c-8f8f-4d6351cf1c9a/a54f67b4-e78d-456b-819d-dc5aa84ba0a2.jpg" alt="Photo 3"></div>
+      <div class="slide"><img src="https://i.supaimg.com/1597c8ee-cd1b-4b6c-8f8f-4d6351cf1c9a/38e5f800-adec-47c9-8a81-070b607d180d.jpg" alt="Photo 4"></div>
+      <div class="slide"><img src="https://i.supaimg.com/1597c8ee-cd1b-4b6c-8f8f-4d6351cf1c9a/5501aa1f-1e08-48ff-b803-fd90d2959f55.jpg" alt="Photo 5"></div>
     </div>
 
-    <div class="card">
-      <h1>Happy Birthday, Darling! 🎂✨</h1>
-      <p>Har chhoti-badi masti, be-matlab ki hasi aur full-on positive vibe ke saath tumhara din hamesha bright rehta hai. Aaj sirf good energy, cake aur non-stop khushiyan—Happy Birthday, Darling!</p>
-
-      <div class="spotify-box">
-        <iframe
-          style="border-radius:12px"
-          src="https://open.spotify.com/embed/track/3be9ACTxtcL6Zm4vJRUiPG?utm_source=generator"
-          width="100%"
-          height="84"
-          frameBorder="0"
-          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-          loading="lazy">
-        </iframe>
-      </div>
-
-      <button class="btn" onclick="revealNote()">Reveal Secret Note 🎁</button>
-
-      <div class="hidden-message" id="secretNote">
-        "Aaj ka din bilkul special aur effortless hona chahiye! Naye sapne, naye adventures aur wohi pyari si muskaan—aage aane wala har saal tumhare liye aur bhi zabardast ho. Keep shining, Darling!"
-      </div>
+    <div class="spotify-box">
+      <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/3be9ACTxtcL6Zm4vJRUiPG?utm_source=generator" width="100%" height="80" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
     </div>
+
+    <button class="btn" onclick="nextStep(4)">Aage Badho ✨</button>
+  </div>
+
+  <!-- STEP 4: BIRTHDAY WISHES -->
+  <div class="step-card" id="step4">
+    <h2>Happy Birthday, Darling! 🎂🎉</h2>
+    <p class="note-content" style="font-style: normal; color: #fff;">
+      Har chhoti-badi masti, be-matlab ki hasi aur full-on positive vibe ke saath tumhara din hamesha bright rehta hai. Aaj sirf good energy, cake aur non-stop khushiyan!
+    </p>
+    <button class="btn" onclick="nextStep(1)">Wapas Shuru Karo ↺</button>
   </div>
 
   <script>
@@ -311,23 +224,27 @@
     function checkPin() {
       const input = document.getElementById("pinInput");
       const errorMsg = document.getElementById("errorMsg");
-      const lockScreen = document.getElementById("lockScreen");
-      const surpriseWrapper = document.getElementById("surpriseWrapper");
+      const step1 = document.getElementById("step1");
 
       if (input.value.trim() === CORRECT_PIN) {
         errorMsg.textContent = "";
-        lockScreen.style.display = "none";
-        surpriseWrapper.style.display = "block";
+        nextStep(2);
       } else {
-        errorMsg.textContent = "Galat PIN! Hint dekho aur dobara try karo 😊";
-        lockScreen.classList.remove("shake");
-        void lockScreen.offsetWidth;
-        lockScreen.classList.add("shake");
+        errorMsg.textContent = "Galat PIN! Hint dekho aur fir try karo 😊";
+        step1.classList.remove("shake");
+        void step1.offsetWidth;
+        step1.classList.add("shake");
         input.value = "";
         input.focus();
       }
     }
 
+    function nextStep(stepNumber) {
+      document.querySelectorAll('.step-card').forEach(card => card.classList.remove('active'));
+      document.getElementById('step' + stepNumber).classList.add('active');
+    }
+
+    // Photo Slider Logic
     const slides = document.querySelectorAll('.slide');
     let currentSlide = 0;
 
@@ -336,10 +253,6 @@
       currentSlide = (currentSlide + 1) % slides.length;
       slides[currentSlide].classList.add('active');
     }, 3000);
-
-    function revealNote() {
-      document.getElementById('secretNote').style.display = 'block';
-    }
   </script>
 </body>
 </html>
