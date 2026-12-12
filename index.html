@@ -23,9 +23,18 @@
         radial-gradient(circle at 50% 85%, rgba(255, 190, 11, 0.16), transparent 48%),
         linear-gradient(160deg, #1b0428 0%, #2f0942 48%, #100219 100%);
       color: #fff;
-      overflow: hidden;
+      overflow-x: hidden;
       padding: 16px;
       position: relative;
+    }
+
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
     }
 
     .bg-orbs {
@@ -151,7 +160,7 @@
       background: rgba(255, 255, 255, 0.09);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      padding: 34px 24px;
+      padding: 32px 22px;
       border-radius: 28px;
       border: 1px solid rgba(255, 194, 218, 0.28);
       box-shadow:
@@ -172,7 +181,7 @@
     }
 
     .lock-badge { font-size: 3.2rem; margin-bottom: 14px; }
-    h2 { color: #ff8fb1; font-size: 1.8rem; margin-bottom: 16px; text-shadow: 0 0 16px rgba(255, 143, 177, 0.35); }
+    h2 { color: #ff8fb1; font-size: 1.75rem; margin-bottom: 14px; text-shadow: 0 0 16px rgba(255, 143, 177, 0.35); }
 
     .pin-input {
       width: 100%;
@@ -199,28 +208,66 @@
       75% { transform: translateX(7px); }
     }
 
-    .note-content {
-      color: #ffc2d4;
-      font-size: 1.15rem;
-      line-height: 1.7;
-      font-style: italic;
-      margin-bottom: 24px;
-    }
-
     #timer {
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       color: #ffd6e7;
       background: rgba(255, 255, 255, 0.1);
-      padding: 8px 12px;
+      padding: 7px 12px;
       border-radius: 12px;
-      margin-bottom: 20px;
+      margin-bottom: 14px;
       display: inline-block;
     }
 
-    .gift-box {
-      font-size: 4rem;
+    .scratch-wrap {
+      position: relative;
+      width: 100%;
+      min-height: 170px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1.5px solid rgba(255, 194, 218, 0.35);
+      background: rgba(255, 255, 255, 0.06);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .secret-reveal {
+      color: #ffd6e7;
+      font-size: 1.05rem;
+      line-height: 1.65;
+      font-style: italic;
+      user-select: none;
+    }
+
+    #scratchCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
       cursor: pointer;
-      margin: 10px 0 20px;
+      transition: opacity 0.45s ease;
+    }
+
+    #scratchCanvas.cleared {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .note-content {
+      color: #ffc2d4;
+      font-size: 1.12rem;
+      line-height: 1.7;
+      font-style: italic;
+      margin-bottom: 22px;
+    }
+
+    .gift-box {
+      font-size: 3.8rem;
+      cursor: pointer;
+      margin: 8px 0 14px;
       animation: pulseGift 2s ease-in-out infinite alternate;
       display: inline-block;
     }
@@ -258,7 +305,7 @@
       border: none;
       color: #fff;
       padding: 13px 28px;
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       font-weight: 700;
       border-radius: 999px;
       cursor: pointer;
@@ -273,6 +320,8 @@
   </style>
 </head>
 <body>
+
+  <canvas id="confettiCanvas"></canvas>
 
   <div class="garland">
     <span class="bulb"></span>
@@ -320,15 +369,23 @@
     <button class="btn" onclick="checkPin()">Unlock →</button>
   </div>
 
-  <!-- STEP 2: SECRET NOTE & GIFT -->
+  <!-- STEP 2: SCRATCH SECRET NOTE & GIFT -->
   <div class="step-card" id="step2">
     <div id="timer">Loading Countdown...</div>
     <h2>Ek Khaas Baat ✨</h2>
-    <p class="note-content">
-      "Aaj ka din bilkul special aur effortless hona chahiye! Naye sapne, naye adventures aur wohi pyari si muskaan—aage aane wala har saal tumhare liye aur bhi zabardast ho. Keep shining, Darling!"
+
+    <p style="font-size: 0.9rem; color: #ffb6d9; margin-bottom: 10px;">
+      Secret note dekhne ke liye upar ungli ya cursor se scratch karo!
     </p>
 
-    <div style="margin-bottom: 20px;">
+    <div class="scratch-wrap" id="scratchWrap">
+      <div class="secret-reveal">
+        "Aaj ka din bilkul special aur effortless hona chahiye! Naye sapne, naye adventures aur wohi pyari si muskaan—aage aane wala har saal tumhare liye aur bhi zabardast ho. Keep shining, Darling!"
+      </div>
+      <canvas id="scratchCanvas"></canvas>
+    </div>
+
+    <div style="margin-bottom: 10px;">
       <p style="font-size: 0.9rem; color: #ffb6d9;">Tap gift to unwrap!</p>
       <div class="gift-box" id="giftBox" onclick="openGift()">🎁</div>
     </div>
@@ -353,15 +410,164 @@
 
   <!-- STEP 4: BIRTHDAY WISHES -->
   <div class="step-card" id="step4">
-    <h2>Happy Birthday, Darling! 🎂🎉</h2>
+    <h2>Happy Birthday, Darling! 💋🎂</h2>
     <p class="note-content" style="font-style: normal; color: #fff;">
       Har chhoti-badi masti, be-matlab ki hasi aur full-on positive vibe ke saath tumhara din hamesha bright rehta hai. Aaj sirf good energy, cake aur non-stop khushiyan!
     </p>
-    <button class="btn" onclick="nextStep(1)">Again ↺</button>
+    <button class="btn" onclick="resetExperience()">Again ↺</button>
   </div>
 
   <script>
     const CORRECT_PIN = "1312";
+    let confettiTriggeredOnScratch = false;
+    let scratchInitialized = false;
+
+    // Confetti engine
+    const confettiCanvas = document.getElementById("confettiCanvas");
+    const cCtx = confettiCanvas.getContext("2d");
+    let confettiPieces = [];
+    let confettiAnimId = null;
+
+    function resizeConfetti() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+    resizeConfetti();
+    window.addEventListener("resize", resizeConfetti);
+
+    function launchConfetti(count = 130) {
+      const colors = ["#ff5d8f", "#ffd166", "#9d4edd", "#4cc9f0", "#ff8fb1", "#80ed99"];
+      for (let i = 0; i < count; i++) {
+        confettiPieces.push({
+          x: Math.random() * confettiCanvas.width,
+          y: -20 - Math.random() * 140,
+          w: 7 + Math.random() * 7,
+          h: 10 + Math.random() * 10,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vx: (Math.random() - 0.5) * 3.5,
+          vy: 2.5 + Math.random() * 4.5,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.2
+        });
+      }
+      if (!confettiAnimId) renderConfetti();
+    }
+
+    function renderConfetti() {
+      cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      confettiPieces.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vRot;
+        p.vx += Math.sin(p.y * 0.02) * 0.05;
+
+        cCtx.save();
+        cCtx.translate(p.x, p.y);
+        cCtx.rotate(p.rot);
+        cCtx.fillStyle = p.color;
+        cCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        cCtx.restore();
+      });
+
+      confettiPieces = confettiPieces.filter(p => p.y < confettiCanvas.height + 30);
+
+      if (confettiPieces.length > 0) {
+        confettiAnimId = requestAnimationFrame(renderConfetti);
+      } else {
+        cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        confettiAnimId = null;
+      }
+    }
+
+    // Scratch card setup
+    function initScratchCard() {
+      const wrap = document.getElementById("scratchWrap");
+      const canvas = document.getElementById("scratchCanvas");
+      if (!wrap || !canvas) return;
+
+      const rect = wrap.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+
+      canvas.width = rect.width;
+      canvas.height = rect.height;
+      canvas.classList.remove("cleared");
+
+      const ctx = canvas.getContext("2d");
+      ctx.globalCompositeOperation = "source-over";
+
+      const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      grad.addColorStop(0, "#ff5d8f");
+      grad.addColorStop(0.5, "#c77dff");
+      grad.addColorStop(1, "#ff8fb1");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = "rgba(255, 255, 255, 0.92)";
+      ctx.font = "bold 17px 'Segoe UI', sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✨ Scratch Here ✨", canvas.width / 2, canvas.height / 2 - 10);
+
+      ctx.font = "13px 'Segoe UI', sans-serif";
+      ctx.fillStyle = "rgba(255, 255, 255, 0.8)";
+      ctx.fillText("Secret Note khulega", canvas.width / 2, canvas.height / 2 + 16);
+
+      let isDrawing = false;
+
+      function getPos(e) {
+        const r = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: clientX - r.left,
+          y: clientY - r.top
+        };
+      }
+
+      function scratchAt(e) {
+        if (!isDrawing) return;
+        const pos = getPos(e);
+
+        if (!confettiTriggeredOnScratch) {
+          confettiTriggeredOnScratch = true;
+          launchConfetti(140);
+        }
+
+        ctx.globalCompositeOperation = "destination-out";
+        ctx.beginPath();
+        ctx.arc(pos.x, pos.y, 24, 0, Math.PI * 2);
+        ctx.fill();
+
+        checkScratchProgress();
+      }
+
+      function checkScratchProgress() {
+        const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+        let transparentPixels = 0;
+        const step = 16;
+        let totalSampled = 0;
+
+        for (let i = 3; i < imgData.length; i += 4 * step) {
+          totalSampled++;
+          if (imgData[i] < 128) transparentPixels++;
+        }
+
+        if (transparentPixels / totalSampled > 0.45) {
+          canvas.classList.add("cleared");
+        }
+      }
+
+      canvas.onpointerdown = (e) => {
+        isDrawing = true;
+        canvas.setPointerCapture(e.pointerId);
+        scratchAt(e);
+      };
+      canvas.onpointermove = scratchAt;
+      canvas.onpointerup = () => { isDrawing = false; };
+      canvas.onpointercancel = () => { isDrawing = false; };
+
+      scratchInitialized = true;
+    }
 
     function checkPin() {
       const input = document.getElementById("pinInput");
@@ -371,6 +577,9 @@
       if (input.value.trim() === CORRECT_PIN) {
         errorMsg.textContent = "";
         nextStep(2);
+        setTimeout(() => {
+          initScratchCard();
+        }, 60);
       } else {
         errorMsg.textContent = "Galat PIN! Dubara koshish karo 😊";
         step1.classList.remove("shake");
@@ -384,24 +593,37 @@
     function nextStep(stepNumber) {
       document.querySelectorAll('.step-card').forEach(card => card.classList.remove('active'));
       document.getElementById('step' + stepNumber).classList.add('active');
+      if (stepNumber === 2) {
+        setTimeout(() => initScratchCard(), 60);
+      }
     }
 
     function openGift() {
       const giftBox = document.getElementById("giftBox");
       giftBox.textContent = "🎁✨";
       giftBox.style.animation = "none";
+      launchConfetti(110);
       setTimeout(() => {
         nextStep(3);
-      }, 500);
+      }, 650);
+    }
+
+    function resetExperience() {
+      confettiTriggeredOnScratch = false;
+      scratchInitialized = false;
+      document.getElementById("pinInput").value = "";
+      document.getElementById("giftBox").textContent = "🎁";
+      document.getElementById("giftBox").style.animation = "pulseGift 2s ease-in-out infinite alternate";
+      nextStep(1);
     }
 
     // Birthday Countdown Timer (Targeting Dec 13th)
     function updateCountdown() {
       const now = new Date();
-      const targetYear = now.getMonth() === 11 && now.getDate() >= 13 ? now.getFullYear() + 1 : now.getFullYear();
+      const targetYear = now.getMonth() === 11 && now.getDate() > 13 ? now.getFullYear() + 1 : now.getFullYear();
       const targetDate = new Date(`Dec 13, ${targetYear} 00:00:00`).getTime();
-      
-      const diff = targetDate - now.getTime();
+
+      const diff = Math.max(0, targetDate - now.getTime());
 
       const days = Math.floor(diff / (1000 * 60 * 60 * 24));
       const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
@@ -421,6 +643,12 @@
       currentSlide = (currentSlide + 1) % slides.length;
       slides[currentSlide].classList.add('active');
     }, 3000);
+
+    window.addEventListener("resize", () => {
+      if (document.getElementById("step2").classList.contains("active") && scratchInitialized) {
+        initScratchCard();
+      }
+    });
   </script>
 </body>
 </html>
